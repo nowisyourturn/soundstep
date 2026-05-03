@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SoundStep Tech — Power in Every Step</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --black: #0a0a0a; --white: #f5f4f0; --accent: #c8f558;
+    --accent-dark: #9fcf2a; --surface: #141414;
+    --muted: #6b6b6b; --border: rgba(255,255,255,0.08);
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--black); color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 16px; line-height: 1.6; overflow-x: hidden; }
+
+  /* ── LANG SWITCHER ── */
+  .lang-switcher { display: flex; align-items: center; gap: 2px; flex-wrap: wrap; }
+  .lang-btn { background: none; border: none; cursor: pointer; font-family: 'Syne', sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding: 0.3rem 0.45rem; border-radius: 2px; transition: color 0.2s, background 0.2s; }
+  .lang-btn:hover { color: var(--white); }
+  .lang-btn.active { color: var(--accent); background: rgba(200,245,88,0.1); }
+  .lang-sep { color: rgba(255,255,255,0.15); font-size: 0.65rem; user-select: none; }
+
+  /* ── NAV ── */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; background: rgba(10,10,10,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+  .nav-inner { max-width: 1160px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.5rem; gap: 1rem; }
+  .nav-logo { font-family: 'Syne', sans-serif; font-size: 1.1rem; font-weight: 800; letter-spacing: 0.08em; color: var(--accent); text-decoration: none; text-transform: uppercase; flex-shrink: 0; }
+  .nav-links { display: flex; gap: 1.8rem; list-style: none; flex: 1; justify-content: center; }
+  .nav-links a { font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; white-space: nowrap; }
+  .nav-links a:hover { color: var(--white); }
+  .nav-right { display: flex; align-items: center; gap: 1rem; flex-shrink: 0; }
+  .nav-cta { background: var(--accent); color: var(--black); font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; padding: 0.55rem 1rem; border-radius: 2px; transition: background 0.2s; white-space: nowrap; }
+  .nav-cta:hover { background: var(--accent-dark); }
+
+  /* hamburger — hidden on desktop */
+  .hamburger { display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer; padding: 4px; }
+  .hamburger span { display: block; width: 22px; height: 2px; background: var(--white); border-radius: 2px; transition: transform 0.25s, opacity 0.25s; }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* mobile drawer */
+  .mobile-menu { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 190; background: rgba(10,10,10,0.98); backdrop-filter: blur(20px); flex-direction: column; align-items: center; justify-content: center; gap: 2rem; padding: 6rem 2rem 3rem; }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 700; color: var(--muted); text-decoration: none; text-transform: uppercase; letter-spacing: 0.08em; transition: color 0.2s; }
+  .mobile-menu a:hover, .mobile-menu a:active { color: var(--accent); }
+  .mobile-cta { background: var(--accent) !important; color: var(--black) !important; padding: 0.85rem 2rem; border-radius: 2px; margin-top: 0.5rem; }
+  .mobile-lang { display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap; justify-content: center; }
+  .mobile-lang .lang-btn { font-size: 0.9rem; padding: 0.4rem 0.7rem; }
+
+  /* ── HERO ── */
+  .hero { min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding: 0; position: relative; overflow: hidden; }
+  .hero-inner { position: relative; max-width: 1160px; margin: 0 auto; padding: 5rem 1.5rem 3rem; width: 100%; }
+  .hero-bg { position: absolute; inset: 0; background: var(--black); }
+  .hero-grid { position: absolute; inset: 0; opacity: 0.05; background-image: linear-gradient(var(--white) 1px, transparent 1px), linear-gradient(90deg, var(--white) 1px, transparent 1px); background-size: 60px 60px; }
+
+  /* ── HERO CURSOR GLOW ── */
+  .hero-cursor-glow { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle 280px at var(--mx,50%) var(--my,50%), rgba(200,245,88,0.07) 0%, transparent 70%); transition: background 0.15s; }
+
+  /* ── FLOATING ORBS ── */
+  .hero-orbs { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0; animation: orb-rise var(--dur, 18s) ease-in-out infinite var(--delay, 0s); }
+  .orb-1 { width: 520px; height: 520px; background: radial-gradient(circle, rgba(200,245,88,0.22) 0%, rgba(120,200,30,0.08) 50%, transparent 70%); top: -10%; left: 45%; --dur: 20s; --delay: 0s; }
+  .orb-2 { width: 380px; height: 380px; background: radial-gradient(circle, rgba(200,245,88,0.16) 0%, rgba(100,180,20,0.06) 50%, transparent 70%); top: 30%; left: 5%; --dur: 26s; --delay: -8s; }
+  .orb-3 { width: 260px; height: 260px; background: radial-gradient(circle, rgba(200,245,88,0.12) 0%, transparent 65%); top: 60%; left: 65%; --dur: 22s; --delay: -14s; }
+  .orb-4 { width: 160px; height: 160px; background: radial-gradient(circle, rgba(200,245,88,0.18) 0%, transparent 65%); top: 20%; left: 75%; --dur: 15s; --delay: -5s; }
+  .orb-5 { width: 90px; height: 90px; background: radial-gradient(circle, rgba(200,245,88,0.3) 0%, transparent 65%); top: 70%; left: 25%; --dur: 18s; --delay: -10s; }
+  @keyframes orb-rise {
+    0%   { transform: translate(0, 0) scale(1);    opacity: 0; }
+    10%  { opacity: 1; }
+    30%  { transform: translate(-30px,-60px) scale(1.08); }
+    55%  { transform: translate(40px,-120px) scale(0.95); }
+    80%  { transform: translate(-20px,-180px) scale(1.05); opacity: 0.85; }
+    100% { transform: translate(10px,-240px) scale(0.9); opacity: 0; }
+  }
+  .hero-tag { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.75rem; position: relative; }
+  .hero-tag::before { content: ''; width: 28px; height: 1px; background: var(--accent); flex-shrink: 0; }
+  .hero-headline { font-family: 'Syne', sans-serif; font-size: clamp(2.2rem, 6vw, 5rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.02em; position: relative; max-width: 820px; }
+  .hero-headline em { font-style: normal; color: var(--accent); }
+  .hero-sub { font-family: 'DM Sans', sans-serif; font-size: clamp(0.95rem, 2vw, 1.1rem); font-weight: 300; color: rgba(245,244,240,0.6); max-width: 500px; margin-top: 1.2rem; position: relative; }
+  .hero-actions { display: flex; gap: 1rem; align-items: center; margin-top: 2rem; position: relative; flex-wrap: wrap; }
+  .btn-primary { background: var(--accent); color: var(--black); font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.85rem 1.75rem; border-radius: 2px; text-decoration: none; transition: background 0.2s, transform 0.1s; white-space: nowrap; }
+  .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+  .btn-ghost { color: var(--white); font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 2px; transition: border-color 0.2s; white-space: nowrap; }
+  .btn-ghost:hover { border-color: var(--white); }
+  .hero-stats { position: relative; display: flex; gap: 2.5rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--border); flex-wrap: wrap; }
+  .hero-stat-num { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 700; color: var(--accent); }
+  .hero-stat-label { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.1rem; }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 0; }
+  .section-inner { max-width: 1160px; margin: 0 auto; padding: 0 1.5rem; }
+  .section-tag { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.9rem; display: flex; align-items: center; gap: 0.75rem; }
+  .section-tag::before { content: ''; width: 20px; height: 1px; background: var(--accent); flex-shrink: 0; }
+  h2 { font-family: 'Syne', sans-serif; font-size: clamp(1.6rem, 3.5vw, 2.8rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; margin-bottom: 1.2rem; }
+  h2 em { font-style: normal; color: var(--accent); }
+  .lead { font-size: clamp(0.9rem, 2vw, 1.05rem); font-weight: 300; color: rgba(245,244,240,0.65); max-width: 580px; line-height: 1.7; }
+
+  /* ── PROBLEM ── */
+  .problem-section { background: var(--surface); }
+  .problem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; margin-top: 3rem; border: 1.5px solid var(--border); }
+  .problem-card { background: var(--black); padding: 2rem 1.75rem; }
+  .problem-icon { width: 44px; height: 44px; border-radius: 50%; background: rgba(200,245,88,0.08); border: 1px solid rgba(200,245,88,0.2); display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; flex-shrink: 0; }
+  .problem-icon svg { width: 20px; height: 20px; stroke: var(--accent); fill: none; stroke-width: 1.5; }
+  .problem-card h3 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.6rem; }
+  .problem-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── PRODUCT ── */
+  .product-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-top: 3rem; }
+  .product-visual { aspect-ratio: 1; background: var(--surface); border-radius: 4px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .product-visual-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 80% at 50% 50%, rgba(200,245,88,0.06) 0%, transparent 70%); }
+  .product-insole-art { position: relative; width: 160px; height: 230px; }
+  .insole-shape { position: absolute; inset: 0; background: linear-gradient(160deg, #2a2a2a 0%, #1a1a1a 100%); border-radius: 50% 50% 40% 40% / 60% 60% 40% 40%; border: 1px solid rgba(200,245,88,0.2); }
+  .insole-dots { position: absolute; inset: 16px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; padding: 16px; }
+  .insole-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: 0.4; animation: pulse-dot 2s ease-in-out infinite; }
+  .insole-dot:nth-child(3n) { opacity: 0.8; animation-delay: 0.3s; }
+  .insole-dot:nth-child(5n) { opacity: 0.6; animation-delay: 0.6s; }
+  @keyframes pulse-dot { 0%, 100% { transform: scale(1); opacity: 0.4; } 50% { transform: scale(1.4); opacity: 0.9; } }
+  .usb-badge { position: absolute; bottom: 16px; right: 16px; background: var(--accent); color: var(--black); font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.7rem; padding: 0.35rem 0.65rem; border-radius: 2px; letter-spacing: 0.04em; }
+  .product-specs { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: 2rem; border: 1px solid var(--border); }
+  .spec-cell { background: var(--surface); padding: 1rem 1.25rem; }
+  .spec-label { font-size: 0.68rem; letter-spacing: 0.1em; color: var(--muted); text-transform: uppercase; }
+  .spec-value { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 700; color: var(--accent); margin-top: 0.15rem; }
+
+  /* ── HOW ── */
+  .how-steps { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 3rem; }
+  .step { padding: 2rem 1.5rem; border-right: 1px solid var(--border); position: relative; }
+  .step:last-child { border-right: none; }
+  .step-num { font-family: 'Syne', sans-serif; font-size: 3.5rem; font-weight: 800; color: rgba(200,245,88,0.12); line-height: 1; margin-bottom: 0.75rem; }
+  .step h4 { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .step p { font-size: 0.84rem; color: var(--muted); line-height: 1.6; }
+  .step-arrow { position: absolute; top: 50%; right: -11px; transform: translateY(-50%); width: 20px; height: 20px; background: var(--accent); clip-path: polygon(0 30%, 60% 30%, 60% 0, 100% 50%, 60% 100%, 60% 70%, 0 70%); z-index: 2; }
+  .step:last-child .step-arrow { display: none; }
+
+  /* ── VARIANTS ── */
+  .variants-section { background: var(--surface); }
+  .variants-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin-top: 3rem; }
+  .variant-card { background: var(--black); padding: 2.5rem; position: relative; overflow: hidden; }
+  .variant-card.featured { background: #0e1a00; }
+  .variant-badge { display: inline-block; font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; background: rgba(200,245,88,0.15); color: var(--accent); border: 1px solid rgba(200,245,88,0.3); padding: 0.28rem 0.65rem; border-radius: 2px; margin-bottom: 1.25rem; }
+  .variant-card h3 { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; margin-bottom: 0.4rem; }
+  .variant-subtitle { font-size: 0.84rem; color: var(--muted); margin-bottom: 1.5rem; }
+  .variant-features { list-style: none; margin-bottom: 2rem; }
+  .variant-features li { font-size: 0.875rem; color: rgba(245,244,240,0.7); padding: 0.45rem 0; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 0.7rem; }
+  .variant-features li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+  .variant-price { font-family: 'Syne', sans-serif; font-size: 2.2rem; font-weight: 800; color: var(--accent); }
+  .variant-price span { font-size: 0.95rem; font-weight: 400; color: var(--muted); margin-left: 0.25rem; }
+
+  .usecases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 3rem; }
+  .usecase-card { background: var(--black); border: 1px solid var(--border); border-radius: 2px; padding: 1.75rem; transition: border-color 0.2s; }
+  .usecase-card:hover { border-color: rgba(200,245,88,0.3); }
+  .usecase-icon { width: 40px; height: 40px; margin-bottom: 0.85rem; display: block; }
+  .usecase-icon svg { width: 40px; height: 40px; stroke: var(--accent); fill: none; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+  .usecase-card h4 { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .usecase-card p { font-size: 0.84rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── FAQ ── */
+  .faq-list { max-width: 760px; margin-top: 2.5rem; }
+  .faq-item { border-bottom: 1px solid var(--border); padding: 1.25rem 0; cursor: pointer; }
+  .faq-q { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .faq-q::after { content: '+'; font-size: 1.3rem; color: var(--accent); font-weight: 300; flex-shrink: 0; transition: transform 0.2s; }
+  .faq-item.open .faq-q::after { transform: rotate(45deg); }
+  .faq-a { font-size: 0.875rem; color: var(--muted); line-height: 1.7; max-height: 0; overflow: hidden; transition: max-height 0.35s ease, margin-top 0.3s ease; }
+  .faq-item.open .faq-a { max-height: 300px; margin-top: 0.85rem; }
+
+  /* ── CTA ── */
+  .cta-section { text-align: center; padding: 5rem 0; background: #0a1500; border-top: 1px solid var(--border); position: relative; overflow: hidden; }
+  .cta-inner { max-width: 1160px; margin: 0 auto; padding: 0 1.5rem; position: relative; }
+  .cta-glow { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 500px; height: 250px; background: radial-gradient(ellipse, rgba(200,245,88,0.08) 0%, transparent 70%); pointer-events: none; }
+  .cta-section h2 { max-width: 660px; margin: 0 auto 1.25rem; }
+  .cta-section .lead { margin: 0 auto 2rem; text-align: center; }
+  .cta-actions { display: flex; justify-content: center; gap: 1.25rem; flex-wrap: wrap; }
+
+  /* ── FOOTER ── */
+  footer { background: var(--black); border-top: 1px solid var(--border); }
+  .footer-inner { max-width: 1160px; margin: 0 auto; padding: 1.75rem 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  .footer-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.88rem; letter-spacing: 0.1em; color: var(--accent); text-transform: uppercase; }
+  footer p { font-size: 0.78rem; color: var(--muted); }
+  .footer-links { display: flex; gap: 1.75rem; flex-wrap: wrap; }
+  .footer-links a { font-size: 0.78rem; color: var(--muted); text-decoration: none; }
+  .footer-links a:hover { color: var(--white); }
+
+  /* ── I18N transition ── */
+  [data-i18n] { transition: opacity 0.12s ease; }
+  body.lang-switching [data-i18n] { opacity: 0; }
+
+  /* ── HERO ENTRANCE ANIMATIONS ── */
+  .hero-tag    { opacity: 0; transform: translateY(18px); animation: fade-up 0.7s ease forwards 0.3s; }
+  .hero-headline { opacity: 0; transform: translateY(24px); animation: fade-up 0.8s ease forwards 0.5s; }
+  .hero-sub    { opacity: 0; transform: translateY(18px); animation: fade-up 0.7s ease forwards 0.7s; }
+  .hero-actions { opacity: 0; transform: translateY(14px); animation: fade-up 0.6s ease forwards 0.9s; }
+  .hero-stats  { opacity: 0; transform: translateY(14px); animation: fade-up 0.6s ease forwards 1.1s; }
+  @keyframes fade-up { to { opacity: 1; transform: translateY(0); } }
+
+  /* ── STAT NUMBER COUNT-UP GLOW ── */
+  .hero-stat-num { transition: text-shadow 0.3s; }
+  .hero-stat-num:hover { text-shadow: 0 0 24px rgba(200,245,88,0.6); }
+
+  /* ── NAV LINK UNDERLINE SLIDE ── */
+  .nav-links a { position: relative; }
+  .nav-links a::after { content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1px; background: var(--accent); transition: width 0.25s ease; }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-links a:hover { color: var(--white); }
+
+  /* ── NAV CTA SHIMMER ── */
+  .nav-cta { overflow: hidden; position: relative; }
+  .nav-cta::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.18) 50%, transparent 60%); transform: translateX(-100%); transition: transform 0.5s; }
+  .nav-cta:hover::after { transform: translateX(100%); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left  { opacity: 0; transform: translateX(-32px); transition: opacity 0.65s ease, transform 0.65s ease; }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right { opacity: 0; transform: translateX(32px);  transition: opacity 0.65s ease, transform 0.65s ease; }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+  .reveal-scale { opacity: 0; transform: scale(0.92); transition: opacity 0.55s ease, transform 0.55s ease; }
+  .reveal-scale.visible { opacity: 1; transform: scale(1); }
+
+  /* ── STAGGER CHILDREN ── */
+  .stagger > * { opacity: 0; transform: translateY(24px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .stagger.visible > *:nth-child(1) { opacity: 1; transform: none; transition-delay: 0s; }
+  .stagger.visible > *:nth-child(2) { opacity: 1; transform: none; transition-delay: 0.1s; }
+  .stagger.visible > *:nth-child(3) { opacity: 1; transform: none; transition-delay: 0.2s; }
+  .stagger.visible > *:nth-child(4) { opacity: 1; transform: none; transition-delay: 0.3s; }
+  .stagger.visible > *:nth-child(5) { opacity: 1; transform: none; transition-delay: 0.4s; }
+  .stagger.visible > *:nth-child(6) { opacity: 1; transform: none; transition-delay: 0.5s; }
+
+  /* ── PROBLEM CARDS ── */
+  .problem-card { transition: background 0.3s, transform 0.3s, box-shadow 0.3s; }
+  .problem-card:hover { background: #111; transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(200,245,88,0.1); }
+  .problem-icon { transition: background 0.3s, border-color 0.3s, transform 0.4s; }
+  .problem-card:hover .problem-icon { background: rgba(200,245,88,0.14); border-color: rgba(200,245,88,0.45); transform: rotate(8deg) scale(1.1); }
+
+  /* ── BTN ANIMATIONS ── */
+  .btn-primary { transition: background 0.25s, transform 0.2s, box-shadow 0.25s; position: relative; overflow: hidden; }
+  .btn-primary::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.2) 50%, transparent 60%); transform: translateX(-100%); }
+  .btn-primary:hover { box-shadow: 0 8px 28px rgba(200,245,88,0.25); transform: translateY(-2px); }
+  .btn-primary:hover::after { animation: shimmer 0.5s ease; }
+  @keyframes shimmer { to { transform: translateX(200%); } }
+  .btn-primary:active { transform: translateY(0); }
+
+  .btn-ghost { transition: border-color 0.25s, color 0.25s, letter-spacing 0.25s; }
+  .btn-ghost:hover { letter-spacing: 0.1em; color: var(--accent); border-color: var(--accent); }
+
+  /* ── SPEC CELLS ── */
+  .spec-cell { transition: background 0.25s; cursor: default; }
+  .spec-cell:hover { background: #1a1a1a; }
+  .spec-value { transition: color 0.2s, text-shadow 0.2s; }
+  .spec-cell:hover .spec-value { text-shadow: 0 0 18px rgba(200,245,88,0.5); }
+
+  /* ── STEPS ── */
+  .step { transition: background 0.3s; }
+  .step:hover { background: rgba(200,245,88,0.03); }
+  .step-num { transition: color 0.3s, transform 0.4s; }
+  .step:hover .step-num { color: rgba(200,245,88,0.28); transform: scale(1.08); }
+  .step-arrow { animation: arrow-pulse 2s ease-in-out infinite; }
+  @keyframes arrow-pulse { 0%,100% { transform: translateY(-50%) scaleX(1); opacity:1; } 50% { transform: translateY(-50%) scaleX(1.25) translateX(3px); opacity:0.7; } }
+
+  /* ── VARIANT CARDS ── */
+  .variant-card { transition: transform 0.3s, box-shadow 0.3s; }
+  .variant-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+  .variant-card.featured { box-shadow: 0 0 0 1px rgba(200,245,88,0.18), inset 0 0 60px rgba(200,245,88,0.03); }
+  .variant-card.featured:hover { box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(200,245,88,0.35), inset 0 0 60px rgba(200,245,88,0.06); }
+  .variant-price { transition: text-shadow 0.3s; }
+  .variant-card:hover .variant-price { text-shadow: 0 0 28px rgba(200,245,88,0.4); }
+
+  /* ── USE CASE CARDS ── */
+  .usecase-card { transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s, background 0.3s; }
+  .usecase-card:hover { border-color: rgba(200,245,88,0.35); transform: translateY(-5px); box-shadow: 0 16px 48px rgba(0,0,0,0.35), 0 0 0 1px rgba(200,245,88,0.08); background: #0d0d0d; }
+  .usecase-icon { transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+  .usecase-card:hover .usecase-icon { transform: scale(1.15) rotate(-5deg); }
+
+  /* ── FAQ ENHANCED ── */
+  .faq-item { transition: padding 0.25s; }
+  .faq-item:hover:not(.open) { padding-left: 8px; }
+  .faq-q { transition: color 0.2s; }
+  .faq-item.open .faq-q { color: var(--accent); }
+
+  /* ── INSOLE BREATHING ── */
+  .product-insole-art { animation: insole-float 4s ease-in-out infinite; }
+  @keyframes insole-float { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-12px) rotate(2deg); } }
+  .insole-shape { animation: insole-glow 3s ease-in-out infinite; }
+  @keyframes insole-glow { 0%,100% { border-color: rgba(200,245,88,0.2); box-shadow: 0 0 0 rgba(200,245,88,0); } 50% { border-color: rgba(200,245,88,0.45); box-shadow: 0 0 30px rgba(200,245,88,0.08); } }
+
+  /* ── CTA GLOW PULSE ── */
+  .cta-glow { animation: glow-breathe 4s ease-in-out infinite; }
+  @keyframes glow-breathe { 0%,100% { transform: translate(-50%,-50%) scale(1); opacity:1; } 50% { transform: translate(-50%,-50%) scale(1.3); opacity:0.6; } }
+
+  /* ── FOOTER LOGO ── */
+  .footer-logo { transition: letter-spacing 0.3s, text-shadow 0.3s; cursor: default; }
+  .footer-logo:hover { letter-spacing: 0.18em; text-shadow: 0 0 20px rgba(200,245,88,0.35); }
+
+  /* ── SECTION TAG LINE ── */
+  .section-tag::before { animation: tag-grow 0.6s ease forwards; transform-origin: left; }
+  @keyframes tag-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  /* ── LOGO PULSE ── */
+  .nav-logo { transition: letter-spacing 0.3s, text-shadow 0.3s; }
+  .nav-logo:hover { text-shadow: 0 0 24px rgba(200,245,88,0.5); letter-spacing: 0.12em; }
+
+  /* ── VARIANT FEATURE ITEMS ── */
+  .variant-features li { transition: padding-left 0.2s, color 0.2s; }
+  .variant-features li:hover { padding-left: 8px; color: var(--white); }
+
+  /* ════════════════════════════════
+     TABLET  ≤ 1024px
+  ════════════════════════════════ */
+  @media (max-width: 1024px) {
+    .nav-links { gap: 1.2rem; }
+    .product-layout { gap: 2.5rem; }
+    .how-steps { grid-template-columns: repeat(2, 1fr); }
+    .step { border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .step:nth-child(2) { border-right: none; }
+    .step:nth-child(3) { border-bottom: none; }
+    .step:nth-child(4) { border-right: none; border-bottom: none; }
+    .step-arrow { display: none; }
+  }
+
+  /* ════════════════════════════════
+     SMALL TABLET  ≤ 768px
+  ════════════════════════════════ */
+  @media (max-width: 768px) {
+    /* nav */
+    .nav-links { display: none; }
+    .nav-right { display: none; }
+    .hamburger { display: flex; }
+
+    /* hero */
+    .hero-inner { padding: 5rem 1.25rem 2.5rem; }
+    .hero-stats { gap: 1.5rem; }
+
+    /* section spacing */
+    section { padding: 3.5rem 0; }
+
+    /* problem → stacked */
+    .problem-grid { grid-template-columns: 1fr; }
+
+    /* product → stacked, visual hidden on small */
+    .product-layout { grid-template-columns: 1fr; gap: 2rem; }
+    .product-visual { display: none; }
+
+    /* how → 2 col already set above, stays */
+
+    /* variants → stacked */
+    .variants-grid { grid-template-columns: 1fr; }
+
+    /* use cases → 2 col */
+    .usecases-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+
+    /* footer */
+    .footer-inner { flex-direction: column; align-items: flex-start; }
+    .footer-links { gap: 1.25rem; }
+  }
+
+  /* ════════════════════════════════
+     MOBILE  ≤ 480px
+  ════════════════════════════════ */
+  @media (max-width: 480px) {
+    body { font-size: 15px; }
+
+    /* hero */
+    .hero-inner { padding: 4.5rem 1.1rem 2rem; }
+    .hero-tag { font-size: 0.65rem; letter-spacing: 0.12em; }
+    .hero-stats { gap: 1.2rem; }
+    .hero-stat-num { font-size: 1.5rem; }
+
+    /* sections */
+    section { padding: 3rem 0; }
+    .section-inner { padding: 0 1.1rem; }
+    .cta-inner { padding: 0 1.1rem; }
+    .footer-inner { padding: 1.5rem 1.1rem; }
+
+    /* how → 1 col */
+    .how-steps { grid-template-columns: 1fr; }
+    .step { border-right: none; border-bottom: 1px solid var(--border); }
+    .step:last-child { border-bottom: none; }
+
+    /* use cases → 1 col */
+    .usecases-grid { grid-template-columns: 1fr; }
+
+    /* variant cards tighter */
+    .variant-card { padding: 1.75rem; }
+    .variant-card h3 { font-size: 1.5rem; }
+    .variant-price { font-size: 1.8rem; }
+
+    /* product specs full width */
+    .product-specs { grid-template-columns: 1fr 1fr; }
+
+    /* CTA */
+    .cta-actions { flex-direction: column; align-items: center; }
+    .btn-primary, .btn-ghost { width: 100%; text-align: center; justify-content: center; }
+    .btn-primary { display: block; }
+
+    /* FAQ */
+    .faq-item.open .faq-a { max-height: 400px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">SoundStep</a>
+    <ul class="nav-links">
+      <li><a href="#product" data-i18n="nav_product"></a></li>
+      <li><a href="#how" data-i18n="nav_how"></a></li>
+      <li><a href="#variants" data-i18n="nav_variants"></a></li>
+      <li><a href="#usecases" data-i18n="nav_use"></a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang-switcher" id="langSwitcher">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <span class="lang-sep">·</span>
+        <button class="lang-btn" data-lang="ro">RO</button>
+        <span class="lang-sep">·</span>
+        <button class="lang-btn" data-lang="ru">RU</button>
+        <span class="lang-sep">·</span>
+        <button class="lang-btn" data-lang="fr">FR</button>
+        <span class="lang-sep">·</span>
+        <button class="lang-btn" data-lang="es">ES</button>
+      </div>
+      <a href="#cta" class="nav-cta" data-i18n="nav_cta"></a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#product" data-i18n="nav_product" class="mobile-link"></a>
+  <a href="#how" data-i18n="nav_how" class="mobile-link"></a>
+  <a href="#variants" data-i18n="nav_variants" class="mobile-link"></a>
+  <a href="#usecases" data-i18n="nav_use" class="mobile-link"></a>
+  <a href="#faq" class="mobile-link">FAQ</a>
+  <a href="#cta" class="mobile-cta mobile-link" data-i18n="nav_cta"></a>
+  <div class="mobile-lang">
+    <button class="lang-btn active" data-lang="en">EN</button>
+    <button class="lang-btn" data-lang="ro">RO</button>
+    <button class="lang-btn" data-lang="ru">RU</button>
+    <button class="lang-btn" data-lang="fr">FR</button>
+    <button class="lang-btn" data-lang="es">ES</button>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+    <div class="orb orb-5"></div>
+  </div>
+  <div class="hero-cursor-glow"></div>
+  <div class="hero-inner">
+  <div class="hero-tag" data-i18n="hero_tag"></div>
+  <h1 class="hero-headline" data-i18n="hero_headline"></h1>
+  <p class="hero-sub" data-i18n="hero_sub"></p>
+  <div class="hero-actions">
+    <a href="#cta" class="btn-primary" data-i18n="hero_cta1"></a>
+    <a href="#how" class="btn-ghost" data-i18n="hero_cta2"></a>
+  </div>
+  <div class="hero-stats">
+    <div><div class="hero-stat-num">5V</div><div class="hero-stat-label" data-i18n="stat_output"></div></div>
+    <div><div class="hero-stat-num">IP67</div><div class="hero-stat-label" data-i18n="stat_water"></div></div>
+    <div><div class="hero-stat-num">500K+</div><div class="hero-stat-label" data-i18n="stat_cycles"></div></div>
+    <div><div class="hero-stat-num">~5%</div><div class="hero-stat-label" data-i18n="stat_charge"></div></div>
+  </div>
+  </div>
+</section>
+
+<section class="problem-section" id="problem">
+  <div class="section-inner">
+  <div class="section-tag reveal" data-i18n="prob_tag"></div>
+  <h2 class="reveal" data-i18n="prob_h2"></h2>
+  <p class="lead reveal" data-i18n="prob_lead"></p>
+  <div class="problem-grid stagger">
+    <div class="problem-card">
+      <div class="problem-icon"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="18" height="11" rx="2"/><path d="M20 11h2v4h-2"/><line x1="6" y1="11" x2="6" y2="14"/><line x1="10" y1="9" x2="10" y2="16"/><line x1="14" y1="12" x2="14" y2="15"/></svg></div>
+      <h3 data-i18n="prob1_h"></h3><p data-i18n="prob1_p"></p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-icon"><svg viewBox="0 0 24 24"><path d="M9 4H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V9l-5-5z"/><polyline points="9 4 9 9 20 9"/></svg></div>
+      <h3 data-i18n="prob2_h"></h3><p data-i18n="prob2_p"></p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/></svg></div>
+      <h3 data-i18n="prob3_h"></h3><p data-i18n="prob3_p"></p>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section id="product">
+  <div class="section-inner">
+  <div class="section-tag reveal" data-i18n="prod_tag"></div>
+  <div class="product-layout">
+    <div class="reveal-left">
+      <h2 data-i18n="prod_h2"></h2>
+      <p class="lead" data-i18n="prod_lead"></p>
+      <p style="color:var(--muted);font-size:0.9rem;margin-top:1rem;line-height:1.7;" data-i18n="prod_desc"></p>
+      <div class="product-specs stagger">
+        <div class="spec-cell"><div class="spec-label" data-i18n="spec1_l"></div><div class="spec-value">5.0V DC</div></div>
+        <div class="spec-cell"><div class="spec-label" data-i18n="spec2_l"></div><div class="spec-value">IP67</div></div>
+        <div class="spec-cell"><div class="spec-label" data-i18n="spec3_l"></div><div class="spec-value">~5–8%</div></div>
+        <div class="spec-cell"><div class="spec-label" data-i18n="spec4_l"></div><div class="spec-value">500K+</div></div>
+      </div>
+    </div>
+    <div class="product-visual reveal-right">
+      <div class="product-visual-bg"></div>
+      <div class="product-insole-art">
+        <div class="insole-shape"></div>
+        <div class="insole-dots">
+          <div class="insole-dot"></div><div class="insole-dot"></div><div class="insole-dot"></div><div class="insole-dot"></div><div class="insole-dot"></div>
+          <div class="insole-dot"></div><div class="insole-dot"></div><div class="insole-dot"></div><div class="insole-dot"></div><div class="insole-dot"></div>
+          <div class="insole-dot"></div><div class="insole-dot"></div><div class="insole-dot"></div><div class="insole-dot"></div><div class="insole-dot"></div>
+          <div class="insole-dot"></div><div class="insole-dot"></div><div class="insole-dot"></div><div class="insole-dot"></div><div class="insole-dot"></div>
+        </div>
+      </div>
+      <div class="usb-badge">USB Ready</div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section style="background:var(--surface);" id="how">
+  <div class="section-inner">
+  <div class="section-tag reveal" data-i18n="how_tag"></div>
+  <h2 class="reveal" data-i18n="how_h2"></h2>
+  <p class="lead reveal" data-i18n="how_lead"></p>
+  <div class="how-steps stagger">
+    <div class="step"><div class="step-num">01</div><h4 data-i18n="step1_h"></h4><p data-i18n="step1_p"></p><div class="step-arrow"></div></div>
+    <div class="step"><div class="step-num">02</div><h4 data-i18n="step2_h"></h4><p data-i18n="step2_p"></p><div class="step-arrow"></div></div>
+    <div class="step"><div class="step-num">03</div><h4 data-i18n="step3_h"></h4><p data-i18n="step3_p"></p><div class="step-arrow"></div></div>
+    <div class="step"><div class="step-num">04</div><h4 data-i18n="step4_h"></h4><p data-i18n="step4_p"></p></div>
+  </div>
+  </div>
+</section>
+
+<section class="variants-section" id="variants">
+  <div class="section-inner">
+  <div class="section-tag reveal" data-i18n="var_tag"></div>
+  <h2 class="reveal" data-i18n="var_h2"></h2>
+  <p class="lead reveal" data-i18n="var_lead"></p>
+  <div class="variants-grid stagger">
+    <div class="variant-card">
+      <div class="variant-badge" data-i18n="var1_badge"></div>
+      <h3>Piezo</h3>
+      <p class="variant-subtitle" data-i18n="var1_sub"></p>
+      <ul class="variant-features">
+        <li data-i18n="var1_f1"></li><li data-i18n="var1_f2"></li><li data-i18n="var1_f3"></li>
+        <li data-i18n="var1_f4"></li><li data-i18n="var1_f5"></li><li data-i18n="var1_f6"></li>
+      </ul>
+      <div class="variant-price">€22.50 <span data-i18n="per_pair"></span></div>
+    </div>
+    <div class="variant-card featured">
+      <div class="variant-badge" style="background:rgba(200,245,88,0.25);" data-i18n="var2_badge"></div>
+      <h3>TENG</h3>
+      <p class="variant-subtitle" data-i18n="var2_sub"></p>
+      <ul class="variant-features">
+        <li data-i18n="var2_f1"></li><li data-i18n="var2_f2"></li><li data-i18n="var2_f3"></li>
+        <li data-i18n="var2_f4"></li><li data-i18n="var2_f5"></li><li data-i18n="var2_f6"></li>
+      </ul>
+      <div class="variant-price">€34.90 <span data-i18n="per_pair"></span></div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section id="usecases">
+  <div class="section-inner">
+  <div class="section-tag reveal" data-i18n="use_tag"></div>
+  <h2 class="reveal" data-i18n="use_h2"></h2>
+  <p class="lead reveal" data-i18n="use_lead"></p>
+  <div class="usecases-grid stagger">
+    <div class="usecase-card"><span class="usecase-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 9h3M15 12h3M15 15h3"/></svg></span><h4 data-i18n="uc1_h"></h4><p data-i18n="uc1_p"></p></div>
+    <div class="usecase-card"><span class="usecase-icon"><svg viewBox="0 0 24 24"><path d="M3 17l4-8 4 4 3-5 4 9"/><circle cx="19" cy="5" r="2"/></svg></span><h4 data-i18n="uc2_h"></h4><p data-i18n="uc2_p"></p></div>
+    <div class="usecase-card"><span class="usecase-icon"><svg viewBox="0 0 24 24"><path d="M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h11a2 2 0 012 2v3"/><rect x="9" y="11" width="14" height="10" rx="2"/><path d="M12 17l2 2 4-4"/></svg></span><h4 data-i18n="uc3_h"></h4><p data-i18n="uc3_p"></p></div>
+    <div class="usecase-card"><span class="usecase-icon"><svg viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg></span><h4 data-i18n="uc4_h"></h4><p data-i18n="uc4_p"></p></div>
+    <div class="usecase-card"><span class="usecase-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a4.5 4.5 0 010 9 4.5 4.5 0 010-9"/><path d="M3.6 9h16.8M3.6 15h16.8"/></svg></span><h4 data-i18n="uc5_h"></h4><p data-i18n="uc5_p"></p></div>
+    <div class="usecase-card"><span class="usecase-icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><h4 data-i18n="uc6_h"></h4><p data-i18n="uc6_p"></p></div>
+  </div>
+  </div>
+</section>
+
+<section style="background:var(--surface);" id="faq">
+  <div class="section-inner">
+  <div class="section-tag reveal" data-i18n="faq_tag"></div>
+  <h2 class="reveal" data-i18n="faq_h2"></h2>
+  <div class="faq-list reveal">
+    <div class="faq-item"><div class="faq-q" data-i18n="faq1_q"></div><div class="faq-a" data-i18n="faq1_a"></div></div>
+    <div class="faq-item"><div class="faq-q" data-i18n="faq2_q"></div><div class="faq-a" data-i18n="faq2_a"></div></div>
+    <div class="faq-item"><div class="faq-q" data-i18n="faq3_q"></div><div class="faq-a" data-i18n="faq3_a"></div></div>
+    <div class="faq-item"><div class="faq-q" data-i18n="faq4_q"></div><div class="faq-a" data-i18n="faq4_a"></div></div>
+    <div class="faq-item"><div class="faq-q" data-i18n="faq5_q"></div><div class="faq-a" data-i18n="faq5_a"></div></div>
+    <div class="faq-item"><div class="faq-q" data-i18n="faq6_q"></div><div class="faq-a" data-i18n="faq6_a"></div></div>
+  </div>
+  </div>
+</section>
+
+<section class="cta-section" id="cta">
+  <div class="cta-glow"></div>
+  <div class="cta-inner">
+  <div class="section-tag" style="justify-content:center;" data-i18n="cta_tag"></div>
+  <h2 data-i18n="cta_h2"></h2>
+  <p class="lead" data-i18n="cta_lead"></p>
+  <div class="cta-actions">
+    <a href="mailto:soundsteptech@gmail.com?subject=Waitlist%20signup" class="btn-primary" data-i18n="cta_btn1"></a>
+    <a href="mailto:soundsteptech@gmail.com" class="btn-ghost" data-i18n="cta_btn2"></a>
+  </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+  <div class="footer-logo">SoundStep Tech</div>
+  <p>Republic of Moldova · soundsteptech@gmail.com · © 2026</p>
+  <div class="footer-links">
+    <a href="#product" data-i18n="nav_product"></a>
+    <a href="#how" data-i18n="nav_how"></a>
+    <a href="#faq">FAQ</a>
+    <a href="mailto:soundsteptech@gmail.com" data-i18n="footer_contact"></a>
+  </div>
+  </div>
+</footer>
+
+<script>
+const T = {
+  en: {
+    nav_product:"Product",nav_how:"How it works",nav_variants:"Variants",nav_use:"Use cases",nav_cta:"Get notified",
+    hero_tag:"Kinetic energy harvesting · Wearable tech",
+    hero_headline:"Power your devices<br>with every <em>step</em>",
+    hero_sub:"SoundStep is a smart insole that converts the mechanical energy of walking into USB charging power — no batteries, no cables, no limits.",
+    hero_cta1:"Join the waitlist",hero_cta2:"See how it works",
+    stat_output:"USB output",stat_water:"Water resistant",stat_cycles:"Compression cycles",stat_charge:"Charge per 2,000 steps",
+    prob_tag:"The problem we solve",prob_h2:"Battery anxiety<br>is <em>everywhere</em>",
+    prob_lead:"In our always-connected world, running out of power is a daily frustration. Existing solutions all have a catch.",
+    prob1_h:"Dead devices",prob1_p:"3.5 billion smartphone users experience battery anxiety every single day. Your phone dying is never convenient.",
+    prob2_h:"Bulky power banks",prob2_p:"Standard power banks add 200–400g of extra weight. They need their own charging, and they're one more thing to forget.",
+    prob3_h:"Solar's limits",prob3_p:"Solar chargers depend on weather and are useless indoors. They're bulky, fragile, and impractical for everyday use.",
+    prod_tag:"The solution",prod_h2:"Your insole.<br>Your <em>power plant.</em>",
+    prod_lead:"SoundStep smart insoles sit inside any shoe and silently harvest the kinetic energy of your footsteps, converting it into stable 5V USB charging power.",
+    prod_desc:"Built on piezoelectric and triboelectric nano-generator (TENG) technology, SoundStep works passively — no effort, no charging ritual. Just walk, and your devices stay alive.",
+    spec1_l:"Output voltage",spec2_l:"Water resistance",spec3_l:"Charge per walk",spec4_l:"Durability",
+    how_tag:"How it works",how_h2:"Walk. <em>Generate.</em> Charge.",
+    how_lead:"Four invisible steps happen inside your insole with every stride.",
+    step1_h:"Pressure applied",step1_p:"Heel and metatarsal zones detect foot pressure with every step you take.",
+    step2_h:"Energy converted",step2_p:"Piezoelectric crystals or TENG nano-film convert mechanical deformation into raw electrical charge.",
+    step3_h:"Power regulated",step3_p:"An onboard IC harvests, conditions, and stabilises the charge into a clean 5V USB output.",
+    step4_h:"Device charged",step4_p:"Power flows to your phone, earbuds, or any USB device via the modular ankle power bank.",
+    var_tag:"Choose your model",var_h2:"Two versions.<br>One <em>mission.</em>",
+    var_lead:"SoundStep Classic and Pro are both designed to fit any shoe, any lifestyle.",
+    var1_badge:"Classic",var1_sub:"Reliable piezoelectric technology — the proven choice for everyday use.",
+    var1_f1:"Ceramic disc array (27mm + 35mm)",var1_f2:"LTC3588 power harvesting IC",
+    var1_f3:"Dual pressure zones: heel & metatarsal",var1_f4:"~5% phone charge per 2,000 steps",
+    var1_f5:"IP67 water resistance",var1_f6:"500,000+ compression cycles",
+    var2_badge:"Pro · Best value",var2_sub:"Triboelectric nano-generator tech — higher output, smarter architecture.",
+    var2_f1:"PTFE/Cu triboelectric nano-film",var2_f2:"Dual-mode: compression + lateral slide",
+    var2_f3:"Up to 400V OC, clamped to stable 5V USB",var2_f4:"~6–8% phone charge per 2,000 steps",
+    var2_f5:"Modular ankle power bank design",var2_f6:"Bluetooth-ready (future app integration)",
+    per_pair:"/ pair",
+    use_tag:"Made for you",use_h2:"Who <em>walks</em> with SoundStep",
+    use_lead:"Whether you commute, explore, or work on your feet — SoundStep keeps you powered.",
+    uc1_h:"Urban commuters",uc1_p:"Never hunt for a charging point again. Your daily walk to the office keeps your phone alive for the day.",
+    uc2_h:"Hikers & travellers",uc2_p:"Off-grid adventures, festivals, multi-day treks — the more you walk, the more power you generate.",
+    uc3_h:"Couriers & field workers",uc3_p:"On your feet all day? Turn those hours into a continuous charging stream for all your work devices.",
+    uc4_h:"Tech enthusiasts",uc4_p:"Keep earbuds, smartwatches, and trackers topped up without ever thinking about cables.",
+    uc5_h:"Eco-conscious users",uc5_p:"Reduce your reliance on grid electricity. Clean kinetic energy, no emissions, no waste.",
+    uc6_h:"Athletes & runners",uc6_p:"Long training sessions generate significant charge. Fuel your tracking device while you fuel yourself.",
+    faq_tag:"Questions",faq_h2:"Things people<br>always <em>ask</em>",
+    faq1_q:"How much charge does walking actually generate?",
+    faq1_a:"The Classic generates approximately 5% of a standard smartphone battery per 2,000 steps — roughly 1.5km of walking. The Pro model delivers 6–8% over the same distance. A full working day of urban walking can generate 30–50% of a typical phone battery.",
+    faq2_q:"Will it fit in my shoes?",
+    faq2_a:"SoundStep insoles are designed to fit most adult shoe sizes and types, from trainers to everyday casual shoes. They're slim, flexible, and trim-to-fit. The modular ankle bank clips discreetly to your shoe's outer edge.",
+    faq3_q:"Is it comfortable to walk on?",
+    faq3_a:"Yes. The insole is engineered around natural foot biomechanics. The piezoelectric and TENG elements are embedded in ergonomic pressure zones — you won't feel them working. Many users report comparable comfort to premium orthopaedic insoles.",
+    faq4_q:"What devices can I charge?",
+    faq4_a:"Any USB-compatible device: smartphones (all brands), wireless earbuds, smartwatches, GPS trackers, small LED lights, and Bluetooth headsets. Output is a regulated 5V — the standard USB charging voltage.",
+    faq5_q:"Is it waterproof?",
+    faq5_a:"SoundStep carries an IP67 rating — fully dustproof and protected against immersion in up to 1 metre of water for 30 minutes. Rain, puddles, and sweaty shoes are no issue at all.",
+    faq6_q:"When will it be available?",
+    faq6_a:"We're in MVP production for late 2026, with a broader e-commerce launch planned for 2027. Join the waitlist and you'll be among the first to receive yours — at a special early-adopter price.",
+    cta_tag:"Early access",cta_h2:"Be first to walk<br>on <em>clean power</em>",
+    cta_lead:"Join the SoundStep waitlist. Early adopters get priority access and an exclusive launch discount.",
+    cta_btn1:"Join the waitlist",cta_btn2:"Contact us",footer_contact:"Contact"
+  },
+  ro: {
+    nav_product:"Produs",nav_how:"Cum funcționează",nav_variants:"Variante",nav_use:"Utilizare",nav_cta:"Fii notificat",
+    hero_tag:"Recoltare energie cinetică · Tehnologie purtabilă",
+    hero_headline:"Alimentează dispozitivele<br>la fiecare <em>pas</em>",
+    hero_sub:"SoundStep este o talpă inteligentă care transformă energia mecanică a mersului în putere de încărcare USB — fără baterii, fără cabluri, fără limite.",
+    hero_cta1:"Înscrie-te pe lista de așteptare",hero_cta2:"Vezi cum funcționează",
+    stat_output:"Ieșire USB",stat_water:"Rezistent la apă",stat_cycles:"Cicluri de compresie",stat_charge:"Încărcare la 2.000 pași",
+    prob_tag:"Problema pe care o rezolvăm",prob_h2:"Anxietatea bateriei<br>este <em>peste tot</em>",
+    prob_lead:"Într-o lume mereu conectată, rămânerea fără energie este o frustrare zilnică. Soluțiile existente au toate un dezavantaj.",
+    prob1_h:"Dispozitive descărcate",prob1_p:"3,5 miliarde de utilizatori de smartphone experimentează zilnic anxietatea bateriei. Telefonul mort nu este niciodată convenabil.",
+    prob2_h:"Powerbank-uri voluminoase",prob2_p:"Powerbank-urile standard adaugă 200–400g de greutate. Au nevoie de propria încărcare și sunt încă un lucru de care să îți amintești.",
+    prob3_h:"Limitele solarului",prob3_p:"Încărcătoarele solare depind de vreme și sunt inutile în interior. Sunt greoaie, fragile și impractice pentru utilizarea zilnică.",
+    prod_tag:"Soluția",prod_h2:"Talpa ta.<br>Centrala ta <em>electrică.</em>",
+    prod_lead:"Tălpile inteligente SoundStep stau în orice pantof și recoltează silențios energia cinetică a pașilor tăi, transformând-o în putere stabilă de încărcare USB 5V.",
+    prod_desc:"Construită pe tehnologia piezoelectrică și nano-generatoare triboelectrice (TENG), SoundStep funcționează pasiv — fără efort, fără ritual de încărcare. Mergi pur și simplu, iar dispozitivele tale rămân active.",
+    spec1_l:"Tensiune de ieșire",spec2_l:"Rezistență la apă",spec3_l:"Încărcare per mers",spec4_l:"Durabilitate",
+    how_tag:"Cum funcționează",how_h2:"Mergi. <em>Generezi.</em> Încarci.",
+    how_lead:"Patru pași invizibili au loc în talpa ta la fiecare pas.",
+    step1_h:"Presiune aplicată",step1_p:"Zonele de călcâi și metatars detectează presiunea piciorului la fiecare pas.",
+    step2_h:"Energie convertită",step2_p:"Cristalele piezoelectrice sau nano-filmul TENG convertesc deformarea mecanică în sarcină electrică brută.",
+    step3_h:"Putere reglată",step3_p:"Un IC de bord recoltează, condiționează și stabilizează sarcina într-o ieșire USB curată de 5V.",
+    step4_h:"Dispozitiv încărcat",step4_p:"Curentul ajunge la telefonul, căștile sau orice dispozitiv USB prin bateria externă modulară de gleznă.",
+    var_tag:"Alege modelul tău",var_h2:"Două versiuni.<br>O singură <em>misiune.</em>",
+    var_lead:"SoundStep Classic și Pro sunt ambele concepute să se potrivească oricărui pantof, oricărui stil de viață.",
+    var1_badge:"Classic",var1_sub:"Tehnologie piezoelectrică fiabilă — alegerea dovedită pentru utilizare zilnică.",
+    var1_f1:"Matrice de discuri ceramice (27mm + 35mm)",var1_f2:"IC de recoltare LTC3588",
+    var1_f3:"Zone duale de presiune: călcâi & metatars",var1_f4:"~5% încărcare telefon la 2.000 pași",
+    var1_f5:"Rezistență la apă IP67",var1_f6:"500.000+ cicluri de compresie",
+    var2_badge:"Pro · Cel mai bun raport calitate-preț",var2_sub:"Tehnologie nano-generator triboelectric — ieșire mai mare, arhitectură mai inteligentă.",
+    var2_f1:"Nano-film triboelectric PTFE/Cu",var2_f2:"Mod dual: compresie + alunecare laterală",
+    var2_f3:"Până la 400V OC, limitat la 5V USB stabil",var2_f4:"~6–8% încărcare telefon la 2.000 pași",
+    var2_f5:"Design modular cu baterie externă de gleznă",var2_f6:"Compatibil Bluetooth (integrare viitoare în aplicație)",
+    per_pair:"/ pereche",
+    use_tag:"Creat pentru tine",use_h2:"Cine <em>merge</em> cu SoundStep",
+    use_lead:"Fie că faci naveta, explorezi sau lucrezi în picioare — SoundStep te menține alimentat.",
+    uc1_h:"Navețiști urbani",uc1_p:"Nu mai căuta prize de încărcare. Mersul zilnic la birou îți menține telefonul activ toată ziua.",
+    uc2_h:"Drumeți & călători",uc2_p:"Aventuri off-grid, festivaluri, trekking de mai multe zile — cu cât mergi mai mult, cu atât generezi mai multă energie.",
+    uc3_h:"Curieri & lucrători de teren",uc3_p:"Ești pe picioare toată ziua? Transformă acele ore într-un flux continuu de încărcare pentru toate dispozitivele de lucru.",
+    uc4_h:"Entuziaști tech",uc4_p:"Menține căștile, ceasurile inteligente și trackerele încărcate fără să te mai gândești la cabluri.",
+    uc5_h:"Utilizatori eco-conștienți",uc5_p:"Reduce dependența de electricitatea din rețea. Energie cinetică curată, fără emisii, fără risipă.",
+    uc6_h:"Atleți & alergători",uc6_p:"Sesiunile lungi de antrenament generează sarcină semnificativă. Alimentează-ți dispozitivul de urmărire în timp ce te alimentezi pe tine.",
+    faq_tag:"Întrebări",faq_h2:"Ce <em>întreabă</em><br>oamenii mereu",
+    faq1_q:"Cât de mult se încarcă de fapt prin mers?",
+    faq1_a:"Classic-ul generează aproximativ 5% din bateria unui smartphone standard la 2.000 de pași — aproximativ 1,5 km de mers. Modelul Pro livrează 6–8% pe aceeași distanță. O zi completă de mers urban poate genera 30–50% din bateria unui telefon tipic.",
+    faq2_q:"Se potrivește în pantofii mei?",
+    faq2_a:"Tălpile SoundStep sunt concepute să se potrivească majorității mărimilor și tipurilor de pantofi adulți. Sunt subțiri, flexibile și se pot tăia pentru a se potrivi. Bateria externă de gleznă se atașează discret la marginea exterioară a pantofului.",
+    faq3_q:"Este confortabil să mergi pe ele?",
+    faq3_a:"Da. Talpa este concepută în jurul biomecanicii naturale a piciorului. Elementele piezoelectrice și TENG sunt integrate în zone ergonomice de presiune — nu le vei simți lucrând. Mulți utilizatori raportează un confort comparabil cu tălpile ortopedice premium.",
+    faq4_q:"Ce dispozitive pot încărca?",
+    faq4_a:"Orice dispozitiv compatibil USB: smartphone-uri (toate mărcile), căști wireless, ceasuri inteligente, trackere GPS, lumini LED mici și căști Bluetooth. Ieșirea este un 5V reglat — tensiunea standard de încărcare USB.",
+    faq5_q:"Este rezistent la apă?",
+    faq5_a:"SoundStep are certificarea IP67 — complet rezistent la praf și protejat împotriva imersiei în până la 1 metru de apă timp de 30 de minute. Ploaia, băltoacele și pantofii transpirați nu sunt nicio problemă.",
+    faq6_q:"Când va fi disponibil?",
+    faq6_a:"Suntem în producție MVP pentru sfârșitul anului 2026, cu un lansare mai largă pe e-commerce planificată pentru 2027. Înscrie-te pe lista de așteptare și vei fi printre primii care îl primesc — la un preț special pentru primii adoptatori.",
+    cta_tag:"Acces timpuriu",cta_h2:"Fii primul care merge<br>pe <em>energie curată</em>",
+    cta_lead:"Înscrie-te pe lista de așteptare SoundStep. Primii adoptatori primesc acces prioritar și o reducere exclusivă la lansare.",
+    cta_btn1:"Înscrie-te pe lista de așteptare",cta_btn2:"Contactează-ne",footer_contact:"Contact"
+  },
+  ru: {
+    nav_product:"Продукт",nav_how:"Как работает",nav_variants:"Варианты",nav_use:"Применение",nav_cta:"Уведомить меня",
+    hero_tag:"Кинетическая энергетика · Носимые технологии",
+    hero_headline:"Заряжай устройства<br>с каждым <em>шагом</em>",
+    hero_sub:"SoundStep — умная стелька, которая преобразует механическую энергию ходьбы в USB-зарядку. Без батарей, без кабелей, без ограничений.",
+    hero_cta1:"Встать в очередь",hero_cta2:"Как это работает",
+    stat_output:"USB-выход",stat_water:"Водостойкость",stat_cycles:"Циклов сжатия",stat_charge:"Заряд за 2 000 шагов",
+    prob_tag:"Проблема, которую мы решаем",prob_h2:"Страх разрядки<br><em>везде</em>",
+    prob_lead:"В нашем всегда подключённом мире разряженный телефон — ежедневная неприятность. У существующих решений у каждого есть свой минус.",
+    prob1_h:"Мёртвые устройства",prob1_p:"3,5 миллиарда пользователей смартфонов каждый день сталкиваются со страхом разрядки. Выключившийся телефон никогда не бывает кстати.",
+    prob2_h:"Громоздкие павербанки",prob2_p:"Стандартные павербанки добавляют 200–400 г лишнего веса. Им нужна своя зарядка и это ещё одна вещь, которую можно забыть.",
+    prob3_h:"Ограничения солнца",prob3_p:"Солнечные зарядники зависят от погоды и бесполезны в помещении. Они громоздкие, хрупкие и непрактичны для повседневного использования.",
+    prod_tag:"Решение",prod_h2:"Твоя стелька.<br>Твоя <em>электростанция.</em>",
+    prod_lead:"Умные стельки SoundStep вставляются в любую обувь и тихо собирают кинетическую энергию твоих шагов, превращая её в стабильную зарядку USB 5В.",
+    prod_desc:"Построенный на пьезоэлектрической и трибоэлектрической нано-генераторной (TENG) технологии, SoundStep работает пассивно — без усилий, без ритуалов зарядки. Просто ходи, и твои устройства живут.",
+    spec1_l:"Выходное напряжение",spec2_l:"Водостойкость",spec3_l:"Заряд за ходьбу",spec4_l:"Долговечность",
+    how_tag:"Как это работает",how_h2:"Иди. <em>Генерируй.</em> Заряжай.",
+    how_lead:"Четыре невидимых шага происходят внутри стельки с каждым твоим шагом.",
+    step1_h:"Давление",step1_p:"Зоны пятки и плюсны определяют давление стопы при каждом шаге.",
+    step2_h:"Преобразование энергии",step2_p:"Пьезоэлектрические кристаллы или нано-плёнка TENG преобразуют механическую деформацию в электрический заряд.",
+    step3_h:"Регулировка мощности",step3_p:"Встроенная микросхема собирает, кондиционирует и стабилизирует заряд до чистого USB-выхода 5В.",
+    step4_h:"Заряд устройства",step4_p:"Ток поступает на телефон, наушники или любое USB-устройство через модульный лодыжечный павербанк.",
+    var_tag:"Выбери свою модель",var_h2:"Две версии.<br>Одна <em>миссия.</em>",
+    var_lead:"SoundStep Classic и Pro оба созданы для любой обуви и любого образа жизни.",
+    var1_badge:"Classic",var1_sub:"Надёжная пьезоэлектрическая технология — проверенный выбор для ежедневного использования.",
+    var1_f1:"Массив керамических дисков (27мм + 35мм)",var1_f2:"Микросхема сбора энергии LTC3588",
+    var1_f3:"Двойные зоны давления: пятка и плюсна",var1_f4:"~5% зарядки телефона за 2 000 шагов",
+    var1_f5:"Водостойкость IP67",var1_f6:"500 000+ циклов сжатия",
+    var2_badge:"Pro · Лучшее соотношение цены и качества",var2_sub:"Трибоэлектрическая нано-технология — более высокий выход, более умная архитектура.",
+    var2_f1:"Трибоэлектрическая нано-плёнка PTFE/Cu",var2_f2:"Двойной режим: сжатие + боковое скольжение",
+    var2_f3:"До 400В OC, ограниченных до стабильных 5В USB",var2_f4:"~6–8% зарядки телефона за 2 000 шагов",
+    var2_f5:"Модульный лодыжечный павербанк",var2_f6:"Bluetooth (будущая интеграция в приложение)",
+    per_pair:"/ пара",
+    use_tag:"Создано для тебя",use_h2:"Кто <em>ходит</em> с SoundStep",
+    use_lead:"Едешь на работу, исследуешь мир или работаешь на ногах — SoundStep держит тебя в строю.",
+    uc1_h:"Городские пассажиры",uc1_p:"Больше не нужно искать розетку. Ежедневная прогулка до офиса держит телефон живым весь день.",
+    uc2_h:"Туристы и путешественники",uc2_p:"Приключения без сети, фестивали, многодневные походы — чем больше ходишь, тем больше энергии генерируешь.",
+    uc3_h:"Курьеры и полевые работники",uc3_p:"Весь день на ногах? Превращай эти часы в непрерывный поток зарядки для всех рабочих устройств.",
+    uc4_h:"Технолюбители",uc4_p:"Держи наушники, умные часы и трекеры заряженными, не думая о кабелях.",
+    uc5_h:"Экосознательные пользователи",uc5_p:"Снизь зависимость от сетевого электричества. Чистая кинетическая энергия, без выбросов, без отходов.",
+    uc6_h:"Спортсмены и бегуны",uc6_p:"Долгие тренировки генерируют значительный заряд. Питай своё устройство слежения, пока питаешь себя.",
+    faq_tag:"Вопросы",faq_h2:"Что люди<br><em>спрашивают</em> всегда",
+    faq1_q:"Сколько заряда на самом деле даёт ходьба?",
+    faq1_a:"Classic генерирует около 5% аккумулятора стандартного смартфона за 2 000 шагов — примерно 1,5 км ходьбы. Pro модель даёт 6–8% за то же расстояние. Полный рабочий день городской ходьбы может дать 30–50% типичного аккумулятора телефона.",
+    faq2_q:"Подойдёт ли она к моей обуви?",
+    faq2_a:"Стельки SoundStep разработаны для большинства размеров и типов взрослой обуви, от кроссовок до повседневных туфель. Они тонкие, гибкие и обрезаются по размеру. Модульный лодыжечный блок дискретно крепится к внешнему краю обуви.",
+    faq3_q:"Удобно ли на них ходить?",
+    faq3_a:"Да. Стелька разработана с учётом естественной биомеханики стопы. Пьезоэлектрические и TENG элементы встроены в эргономичные зоны давления — ты не почувствуешь их работы. Многие пользователи отмечают комфорт, сравнимый с премиальными ортопедическими стельками.",
+    faq4_q:"Какие устройства можно заряжать?",
+    faq4_a:"Любое USB-совместимое устройство: смартфоны (всех марок), беспроводные наушники, умные часы, GPS-трекеры, небольшие LED-фонари и Bluetooth-гарнитуры. Выход — регулируемые 5В, стандартное напряжение USB-зарядки.",
+    faq5_q:"Она водонепроницаема?",
+    faq5_a:"SoundStep имеет рейтинг IP67 — полностью пылезащищённая и защищённая от погружения в воду глубиной до 1 метра на 30 минут. Дождь, лужи и вспотевшая обувь не проблема.",
+    faq6_q:"Когда она будет доступна?",
+    faq6_a:"Мы в MVP-производстве до конца 2026 года, с более широким запуском e-commerce, запланированным на 2027 год. Встань в очередь и будь в числе первых получателей — по специальной цене для ранних пользователей.",
+    cta_tag:"Ранний доступ",cta_h2:"Будь первым, кто ходит<br>на <em>чистой энергии</em>",
+    cta_lead:"Встань в очередь SoundStep. Первые пользователи получают приоритетный доступ и эксклюзивную скидку при запуске.",
+    cta_btn1:"Встать в очередь",cta_btn2:"Связаться с нами",footer_contact:"Контакты"
+  },
+  fr: {
+    nav_product:"Produit",nav_how:"Comment ça marche",nav_variants:"Modèles",nav_use:"Usages",nav_cta:"Être notifié",
+    hero_tag:"Récupération d'énergie cinétique · Technologie portable",
+    hero_headline:"Chargez vos appareils<br>à chaque <em>pas</em>",
+    hero_sub:"SoundStep est une semelle intelligente qui convertit l'énergie mécanique de la marche en puissance de charge USB — sans piles, sans câbles, sans limites.",
+    hero_cta1:"Rejoindre la liste d'attente",hero_cta2:"Voir comment ça marche",
+    stat_output:"Sortie USB",stat_water:"Résistant à l'eau",stat_cycles:"Cycles de compression",stat_charge:"Charge par 2 000 pas",
+    prob_tag:"Le problème que nous résolvons",prob_h2:"L'anxiété de batterie<br>est <em>partout</em>",
+    prob_lead:"Dans notre monde toujours connecté, manquer d'énergie est une frustration quotidienne. Les solutions existantes ont toutes un inconvénient.",
+    prob1_h:"Appareils morts",prob1_p:"3,5 milliards d'utilisateurs de smartphones vivent chaque jour l'anxiété de la batterie. Un téléphone qui s'éteint n'est jamais pratique.",
+    prob2_h:"Powerbanks encombrants",prob2_p:"Les powerbanks standard ajoutent 200–400g de poids supplémentaire. Ils ont besoin de leur propre charge et c'est une chose de plus à ne pas oublier.",
+    prob3_h:"Les limites du solaire",prob3_p:"Les chargeurs solaires dépendent de la météo et sont inutiles en intérieur. Ils sont encombrants, fragiles et peu pratiques au quotidien.",
+    prod_tag:"La solution",prod_h2:"Votre semelle.<br>Votre <em>centrale électrique.</em>",
+    prod_lead:"Les semelles intelligentes SoundStep s'insèrent dans n'importe quelle chaussure et récoltent silencieusement l'énergie cinétique de vos pas, la convertissant en puissance de charge USB 5V stable.",
+    prod_desc:"Basé sur la technologie piézoélectrique et les nano-générateurs triboélectriques (TENG), SoundStep fonctionne passivement — sans effort, sans rituel de charge. Il suffit de marcher, et vos appareils restent en vie.",
+    spec1_l:"Tension de sortie",spec2_l:"Résistance à l'eau",spec3_l:"Charge par marche",spec4_l:"Durabilité",
+    how_tag:"Comment ça marche",how_h2:"Marchez. <em>Générez.</em> Chargez.",
+    how_lead:"Quatre étapes invisibles se produisent dans votre semelle à chaque foulée.",
+    step1_h:"Pression appliquée",step1_p:"Les zones talon et métatarse détectent la pression du pied à chaque pas.",
+    step2_h:"Énergie convertie",step2_p:"Les cristaux piézoélectriques ou le nano-film TENG convertissent la déformation mécanique en charge électrique brute.",
+    step3_h:"Puissance régulée",step3_p:"Un CI embarqué récolte, conditionne et stabilise la charge en une sortie USB propre de 5V.",
+    step4_h:"Appareil chargé",step4_p:"L'énergie alimente votre téléphone, vos écouteurs ou tout appareil USB via la batterie externe modulaire de cheville.",
+    var_tag:"Choisissez votre modèle",var_h2:"Deux versions.<br>Une seule <em>mission.</em>",
+    var_lead:"SoundStep Classic et Pro sont tous deux conçus pour s'adapter à toute chaussure, tout style de vie.",
+    var1_badge:"Classic",var1_sub:"Technologie piézoélectrique fiable — le choix éprouvé pour un usage quotidien.",
+    var1_f1:"Réseau de disques céramiques (27mm + 35mm)",var1_f2:"CI de récupération LTC3588",
+    var1_f3:"Zones de pression doubles : talon & métatarse",var1_f4:"~5% de charge téléphone par 2 000 pas",
+    var1_f5:"Résistance à l'eau IP67",var1_f6:"500 000+ cycles de compression",
+    var2_badge:"Pro · Meilleur rapport qualité-prix",var2_sub:"Technologie nano-générateur triboélectrique — sortie plus élevée, architecture plus intelligente.",
+    var2_f1:"Nano-film triboélectrique PTFE/Cu",var2_f2:"Double mode : compression + glissement latéral",
+    var2_f3:"Jusqu'à 400V OC, limité à 5V USB stable",var2_f4:"~6–8% de charge téléphone par 2 000 pas",
+    var2_f5:"Batterie externe modulaire de cheville",var2_f6:"Compatible Bluetooth (intégration future dans l'app)",
+    per_pair:"/ paire",
+    use_tag:"Fait pour vous",use_h2:"Qui <em>marche</em> avec SoundStep",
+    use_lead:"Que vous fassiez la navette, exploriez ou travailliez debout — SoundStep vous garde alimenté.",
+    uc1_h:"Navetteurs urbains",uc1_p:"Ne cherchez plus de point de charge. Votre marche quotidienne au bureau garde votre téléphone en vie toute la journée.",
+    uc2_h:"Randonneurs & voyageurs",uc2_p:"Aventures hors réseau, festivals, treks de plusieurs jours — plus vous marchez, plus vous générez d'énergie.",
+    uc3_h:"Livreurs & travailleurs de terrain",uc3_p:"Debout toute la journée ? Transformez ces heures en flux de charge continu pour tous vos appareils de travail.",
+    uc4_h:"Passionnés de tech",uc4_p:"Gardez vos écouteurs, montres connectées et trackers rechargés sans jamais penser aux câbles.",
+    uc5_h:"Utilisateurs éco-conscients",uc5_p:"Réduisez votre dépendance à l'électricité du réseau. Énergie cinétique propre, sans émissions, sans déchets.",
+    uc6_h:"Athlètes & coureurs",uc6_p:"Les longues séances d'entraînement génèrent une charge significative. Alimentez votre tracker pendant que vous vous alimentez.",
+    faq_tag:"Questions",faq_h2:"Ce que les gens<br><em>demandent</em> toujours",
+    faq1_q:"Quelle charge la marche génère-t-elle vraiment ?",
+    faq1_a:"Le Classic génère environ 5% d'une batterie de smartphone standard pour 2 000 pas — environ 1,5 km de marche. Le Pro délivre 6–8% sur la même distance. Une journée de travail complète de marche urbaine peut générer 30–50% d'une batterie typique.",
+    faq2_q:"Va-t-il s'adapter à mes chaussures ?",
+    faq2_a:"Les semelles SoundStep sont conçues pour s'adapter à la plupart des pointures et types de chaussures adultes. Elles sont fines, flexibles et à découper à la taille. La batterie modulaire de cheville se fixe discrètement au bord extérieur de la chaussure.",
+    faq3_q:"Est-ce confortable pour marcher ?",
+    faq3_a:"Oui. La semelle est conçue autour de la biomécanique naturelle du pied. Les éléments piézoélectriques et TENG sont intégrés dans des zones de pression ergonomiques — vous ne les sentirez pas travailler. De nombreux utilisateurs rapportent un confort comparable aux semelles orthopédiques premium.",
+    faq4_q:"Quels appareils puis-je charger ?",
+    faq4_a:"Tout appareil compatible USB : smartphones (toutes marques), écouteurs sans fil, montres connectées, trackers GPS, petites lumières LED et casques Bluetooth. La sortie est un 5V régulé — la tension de charge USB standard.",
+    faq5_q:"Est-ce étanche ?",
+    faq5_a:"SoundStep porte la certification IP67 — entièrement étanche à la poussière et protégé contre l'immersion dans 1 mètre d'eau pendant 30 minutes. Pluie, flaques et chaussures transpirantes ne posent aucun problème.",
+    faq6_q:"Quand sera-t-il disponible ?",
+    faq6_a:"Nous sommes en production MVP pour fin 2026, avec un lancement e-commerce plus large prévu pour 2027. Rejoignez la liste d'attente et soyez parmi les premiers à le recevoir — à un prix spécial pour les premiers adoptants.",
+    cta_tag:"Accès anticipé",cta_h2:"Soyez le premier à marcher<br>sur de <em>l'énergie propre</em>",
+    cta_lead:"Rejoignez la liste d'attente SoundStep. Les premiers adoptants bénéficient d'un accès prioritaire et d'une remise exclusive au lancement.",
+    cta_btn1:"Rejoindre la liste d'attente",cta_btn2:"Nous contacter",footer_contact:"Contact"
+  },
+  es: {
+    nav_product:"Producto",nav_how:"Cómo funciona",nav_variants:"Variantes",nav_use:"Casos de uso",nav_cta:"Recibir notificación",
+    hero_tag:"Recuperación de energía cinética · Tecnología ponible",
+    hero_headline:"Alimenta tus dispositivos<br>con cada <em>paso</em>",
+    hero_sub:"SoundStep es una plantilla inteligente que convierte la energía mecánica de caminar en potencia de carga USB — sin baterías, sin cables, sin límites.",
+    hero_cta1:"Unirse a la lista de espera",hero_cta2:"Ver cómo funciona",
+    stat_output:"Salida USB",stat_water:"Resistente al agua",stat_cycles:"Ciclos de compresión",stat_charge:"Carga por 2.000 pasos",
+    prob_tag:"El problema que resolvemos",prob_h2:"La ansiedad de batería<br>está <em>en todas partes</em>",
+    prob_lead:"En nuestro mundo siempre conectado, quedarse sin energía es una frustración diaria. Las soluciones existentes tienen todas un inconveniente.",
+    prob1_h:"Dispositivos muertos",prob1_p:"3.500 millones de usuarios de smartphones experimentan ansiedad de batería cada día. El teléfono apagado nunca es conveniente.",
+    prob2_h:"Powerbanks voluminosas",prob2_p:"Las powerbanks estándar añaden 200–400g de peso extra. Necesitan su propia carga y son una cosa más que olvidar.",
+    prob3_h:"Los límites del solar",prob3_p:"Los cargadores solares dependen del clima y son inútiles en interiores. Son voluminosos, frágiles e impractivos para uso diario.",
+    prod_tag:"La solución",prod_h2:"Tu plantilla.<br>Tu <em>planta de energía.</em>",
+    prod_lead:"Las plantillas inteligentes SoundStep se colocan en cualquier zapato y cosechan silenciosamente la energía cinética de tus pasos, convirtiéndola en potencia de carga USB 5V estable.",
+    prod_desc:"Construido sobre tecnología piezoeléctrica y nano-generadores triboeléctricos (TENG), SoundStep funciona pasivamente — sin esfuerzo, sin ritual de carga. Simplemente camina y tus dispositivos siguen vivos.",
+    spec1_l:"Voltaje de salida",spec2_l:"Resistencia al agua",spec3_l:"Carga por caminata",spec4_l:"Durabilidad",
+    how_tag:"Cómo funciona",how_h2:"Camina. <em>Genera.</em> Carga.",
+    how_lead:"Cuatro pasos invisibles ocurren dentro de tu plantilla con cada zancada.",
+    step1_h:"Presión aplicada",step1_p:"Las zonas de talón y metatarso detectan la presión del pie con cada paso.",
+    step2_h:"Energía convertida",step2_p:"Los cristales piezoeléctricos o la nano-película TENG convierten la deformación mecánica en carga eléctrica bruta.",
+    step3_h:"Potencia regulada",step3_p:"Un CI integrado cosecha, acondiciona y estabiliza la carga en una salida USB limpia de 5V.",
+    step4_h:"Dispositivo cargado",step4_p:"La energía fluye a tu teléfono, auriculares o cualquier dispositivo USB a través del banco de energía modular de tobillo.",
+    var_tag:"Elige tu modelo",var_h2:"Dos versiones.<br>Una sola <em>misión.</em>",
+    var_lead:"SoundStep Classic y Pro están ambos diseñados para adaptarse a cualquier zapato, cualquier estilo de vida.",
+    var1_badge:"Classic",var1_sub:"Tecnología piezoeléctrica fiable — la elección probada para uso diario.",
+    var1_f1:"Matriz de discos cerámicos (27mm + 35mm)",var1_f2:"CI de cosecha LTC3588",
+    var1_f3:"Zonas de presión duales: talón y metatarso",var1_f4:"~5% de carga del teléfono por 2.000 pasos",
+    var1_f5:"Resistencia al agua IP67",var1_f6:"500.000+ ciclos de compresión",
+    var2_badge:"Pro · Mejor relación calidad-precio",var2_sub:"Tecnología nano-generador triboeléctrico — mayor salida, arquitectura más inteligente.",
+    var2_f1:"Nano-película triboeléctrica PTFE/Cu",var2_f2:"Modo dual: compresión + deslizamiento lateral",
+    var2_f3:"Hasta 400V OC, limitado a 5V USB estable",var2_f4:"~6–8% de carga del teléfono por 2.000 pasos",
+    var2_f5:"Diseño modular con banco de energía de tobillo",var2_f6:"Listo para Bluetooth (futura integración en app)",
+    per_pair:"/ par",
+    use_tag:"Hecho para ti",use_h2:"Quién <em>camina</em> con SoundStep",
+    use_lead:"Ya sea que te desplaces, explores o trabajes de pie — SoundStep te mantiene alimentado.",
+    uc1_h:"Viajeros urbanos",uc1_p:"Nunca más busques un punto de carga. Tu caminata diaria a la oficina mantiene tu teléfono vivo todo el día.",
+    uc2_h:"Senderistas & viajeros",uc2_p:"Aventuras sin red, festivales, treks de varios días — cuanto más caminas, más energía generas.",
+    uc3_h:"Mensajeros & trabajadores de campo",uc3_p:"¿De pie todo el día? Convierte esas horas en un flujo continuo de carga para todos tus dispositivos de trabajo.",
+    uc4_h:"Entusiastas de la tecnología",uc4_p:"Mantén auriculares, relojes inteligentes y rastreadores cargados sin pensar nunca en cables.",
+    uc5_h:"Usuarios eco-conscientes",uc5_p:"Reduce tu dependencia de la electricidad de red. Energía cinética limpia, sin emisiones, sin residuos.",
+    uc6_h:"Atletas & corredores",uc6_p:"Las largas sesiones de entrenamiento generan una carga significativa. Alimenta tu dispositivo de seguimiento mientras te alimentas a ti mismo.",
+    faq_tag:"Preguntas",faq_h2:"Lo que la gente<br><em>pregunta</em> siempre",
+    faq1_q:"¿Cuánta carga genera realmente caminar?",
+    faq1_a:"El Classic genera aproximadamente el 5% de la batería de un smartphone estándar por 2.000 pasos — unos 1,5 km de caminata. El modelo Pro ofrece 6–8% en la misma distancia. Un día completo de trabajo caminando por la ciudad puede generar entre el 30–50% de una batería típica.",
+    faq2_q:"¿Cabrá en mis zapatos?",
+    faq2_a:"Las plantillas SoundStep están diseñadas para adaptarse a la mayoría de tallas y tipos de calzado adulto. Son delgadas, flexibles y recortables. El banco modular de tobillo se acopla discretamente al borde exterior del zapato.",
+    faq3_q:"¿Es cómodo caminar sobre ellas?",
+    faq3_a:"Sí. La plantilla está diseñada en torno a la biomecánica natural del pie. Los elementos piezoeléctricos y TENG están integrados en zonas de presión ergonómicas — no los sentirás trabajar. Muchos usuarios reportan un confort comparable al de las plantillas ortopédicas premium.",
+    faq4_q:"¿Qué dispositivos puedo cargar?",
+    faq4_a:"Cualquier dispositivo compatible con USB: smartphones (todas las marcas), auriculares inalámbricos, relojes inteligentes, rastreadores GPS, pequeñas luces LED y auriculares Bluetooth. La salida es un 5V regulado — el voltaje de carga USB estándar.",
+    faq5_q:"¿Es impermeable?",
+    faq5_a:"SoundStep tiene certificación IP67 — completamente a prueba de polvo y protegido contra inmersión en hasta 1 metro de agua durante 30 minutos. La lluvia, los charcos y los zapatos sudados no son ningún problema.",
+    faq6_q:"¿Cuándo estará disponible?",
+    faq6_a:"Estamos en producción MVP para finales de 2026, con un lanzamiento de e-commerce más amplio previsto para 2027. Únete a la lista de espera y serás de los primeros en recibirlo — a un precio especial para primeros adoptantes.",
+    cta_tag:"Acceso anticipado",cta_h2:"Sé el primero en caminar<br>sobre <em>energía limpia</em>",
+    cta_lead:"Únete a la lista de espera de SoundStep. Los primeros adoptantes obtienen acceso prioritario y un descuento exclusivo en el lanzamiento.",
+    cta_btn1:"Unirse a la lista de espera",cta_btn2:"Contáctanos",footer_contact:"Contacto"
+  }
+};
+
+function applyLang(lang) {
+  if (!T[lang]) return;
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.body.classList.add('lang-switching');
+  setTimeout(() => {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (t[key] !== undefined) el.innerHTML = t[key];
+    });
+    document.body.classList.remove('lang-switching');
+  }, 130);
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-lang') === lang));
+  try { localStorage.setItem('ss_lang', lang); } catch(e){}
+}
+
+// hamburger
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+function closeMobile() {
+  hamburger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+  document.body.style.overflow = '';
+}
+hamburger.addEventListener('click', () => {
+  const opening = !mobileMenu.classList.contains('open');
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+  document.body.style.overflow = opening ? 'hidden' : '';
+});
+document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', closeMobile));
+
+document.querySelectorAll('.lang-btn').forEach(btn => {
+  btn.addEventListener('click', () => applyLang(btn.getAttribute('data-lang')));
+});
+
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-q').addEventListener('click', () => {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+let initLang = 'en';
+try { initLang = localStorage.getItem('ss_lang') || 'en'; } catch(e){}
+applyLang(initLang);
+
+// ── SCROLL REVEAL ──
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale, .stagger');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      revealObs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+revealEls.forEach(el => revealObs.observe(el));
+
+// ── NAV SCROLL STYLE ──
+const navEl = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  navEl.style.borderBottomColor = window.scrollY > 40
+    ? 'rgba(255,255,255,0.12)'
+    : 'rgba(255,255,255,0.08)';
+}, { passive: true });
+
+// ── STAT COUNTER ANIMATION ──
+function animateCounter(el, target, suffix) {
+  const dur = 1200, fps = 60, step = target / (dur / (1000 / fps));
+  let cur = 0;
+  const tick = () => {
+    cur = Math.min(cur + step, target);
+    el.textContent = (Number.isInteger(target) ? Math.round(cur) : cur.toFixed(1)) + suffix;
+    if (cur < target) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+const statsObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const nums = [
+        { el: document.querySelectorAll('.hero-stat-num')[2], val: 500, suf: 'K+' },
+        { el: document.querySelectorAll('.hero-stat-num')[3], val: 5,   suf: '%' },
+      ];
+      nums.forEach(n => { if(n.el) animateCounter(n.el, n.val, n.suf); });
+      statsObs.disconnect();
+    }
+  });
+}, { threshold: 0.5 });
+const statsEl = document.querySelector('.hero-stats');
+if (statsEl) statsObs.observe(statsEl);
+
+// ── CURSOR GLOW ON HERO ──
+const hero = document.querySelector('.hero');
+if (hero) {
+  hero.addEventListener('mousemove', (e) => {
+    const rect = hero.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width * 100).toFixed(1);
+    const y = ((e.clientY - rect.top)  / rect.height * 100).toFixed(1);
+    hero.style.setProperty('--mx', x + '%');
+    hero.style.setProperty('--my', y + '%');
+  });
+}
+</script>
+</body>
+</html>
